@@ -1,2 +1,0 @@
-class MyDiamond:
-    pass
