@@ -23,4 +23,5 @@ def step_count(program):
     return step_count
 
 
-print(step_count(program))
+if __name__ == "__main__":
+    print(step_count(program))

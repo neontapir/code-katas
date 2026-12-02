@@ -3,8 +3,6 @@ import sys
 from collections import Counter
 from step_count import step_count
 
-WAYPOINTS = "roygbv"
-
 if len(sys.argv) > 1:
     filename = sys.argv[1]
     with open(filename) as f:
@@ -12,12 +10,12 @@ if len(sys.argv) > 1:
 else:
     program = "roygbvroygbvroygbv"
 
-sort_order = "rvbgyo"
+max_steps_order = "rvbgyo"
 
-counter = Counter(c for c in program)
+counter = Counter(program)
 print(counter)
 max_path = ""
-for c in sort_order:
+for c in max_steps_order:
     max_path += c * counter[c]
 # print(max_path)
 print(step_count(max_path))
