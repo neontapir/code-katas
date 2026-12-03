@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  bowling-js-array:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: BowlingGame/javascript/nodejs-express-array
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: BowlingGame/javascript/nodejs-express-array/package-lock.json
+      - run: npm ci
+      # shortcut: mocha isn't a declared dependency, so run it pinned to a major via npx; add it to package.json when this kata changes
+      - run: npx --yes mocha@10 --exit
+
+  bowling-ruby-standard-2023:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: BowlingGame/ruby/standard-2023
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: BowlingGame/ruby/standard-2023
+      - run: bundle exec rspec
