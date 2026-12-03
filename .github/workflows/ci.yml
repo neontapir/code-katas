@@ -38,3 +38,19 @@ jobs:
           bundler-cache: true
           working-directory: BowlingGame/ruby/standard-2023
       - run: bundle exec rspec
+
+  bowling-js-promises:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: BowlingGame/javascript/nodejs-express-promises
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: BowlingGame/javascript/nodejs-express-promises/package-lock.json
+      - run: npm ci
+      # shortcut: mocha isn't a declared dependency, so run it pinned to a major via npx; add it to package.json when this kata changes
+      - run: npx --yes mocha@10 --exit

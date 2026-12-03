@@ -1,5 +1,4 @@
 var express = require('express'),
-  longjohn = require('longjohn'),
   app = exports.app = express();
 
 var attempts = new Object;

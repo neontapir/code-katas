@@ -9,7 +9,6 @@
   "dependencies": {
     "bluebird": "^2.9.13",
     "express": "^4.22.1",
-    "longjohn": "^0.2.4",
     "should": "^5.0.1",
     "supertest": "^6.3.3",
     "supertest-as-promised": "^1.0.0"
