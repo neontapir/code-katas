@@ -1,0 +1,29 @@
+version: 2
+
+# Only the katas that CI exercises; the other katas are unmaintained.
+# Patch and minor PRs are merged by .github/workflows/dependabot-auto-merge.yml.
+updates:
+  - package-ecosystem: npm
+    directory: /BowlingGame/javascript/nodejs-express-array
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directory: /BowlingGame/javascript/nodejs-express-promises
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directory: /BowlingGame/javascript/non-working/nodejs-express-pubsub
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: bundler
+    directory: /BowlingGame/ruby/standard-2023
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
