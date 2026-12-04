@@ -4,7 +4,7 @@
   "author": "Chuck Durfee <neontapir@gmail.com>",
   "dependencies": {
     "express": "^4.22.1",
-    "should": "4.0.4",
+    "should": "13.2.3",
     "supertest": "^6.3.3"
   },
   "engine": "node >=0.10"
