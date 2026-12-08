@@ -78,12 +78,12 @@ def find_possible_values(buttons) -> set[int]:
     frontier = {0}
 
     while frontier:
-        new_values = set()
+        new_this_round: set[int] = set()
         for v in frontier:
-            vs = find_permutations(buttons, 1, v)
-            new_values |= vs - seen
-            seen |= new_values
-        frontier = new_values
+            generated_values = find_permutations(buttons, 1, v)
+            new_this_round |= generated_values - seen
+            seen |= new_this_round
+        frontier = new_this_round
 
     return seen
 
