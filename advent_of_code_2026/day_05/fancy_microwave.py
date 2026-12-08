@@ -1,0 +1,96 @@
+puzzle_input = "[*6] [4] [oct] [7] [bksp] [*9] [1->9] [/2] [0->9]"
+
+import re
+import sys
+from itertools import product
+
+if len(sys.argv) > 1:
+    puzzle_input = sys.argv[1]
+
+input = puzzle_input.split(" ")
+
+initial_output_string = "0"
+
+
+def press_button(button, value: int):
+    button = button.strip("[]")
+
+    # append
+    if match := re.match(r"^(\d)$", button):
+        if value == 0:
+            result = int(match.group(1))
+        else:
+            result = int(str(value) + match.group(1))
+
+    # multiply
+    elif match := re.match(r"^\*(\d)$", button):
+        result = value * int(match.group(1))
+
+    # divide
+    elif match := re.match(r"^\/(\d)$", button):
+        result = value // int(match.group(1))
+
+    # replace
+    elif match := re.match(r"^(\d)->(\d)$", button):
+        replaced = str(value).replace(match.group(1), match.group(2))
+        result = int(replaced)
+
+    # octal
+    elif re.match(r"^oct$", button):
+        octal = str(oct(value)).lstrip("0o")
+        if len(octal) > 0:
+            result = int(octal)
+        else:
+            result = 0
+
+    # backspace
+    elif re.match(r"^bksp$", button):
+        value_string = str(value)
+        if len(value_string) > 1:
+            result = int(str(value)[:-1])
+        else:
+            result = 0
+
+    else:
+        raise ValueError(f"Unsupported button {button}")
+
+    # max 4 digits, further button presses have no effect
+    if result > 9999:
+        return value
+
+    return result
+
+
+def apply_sequence(buttons, initial):
+    value = int(initial)
+    for b in buttons:
+        value = press_button(b, value)
+    return value
+
+
+def find_permutations(buttons, times, seed):
+    button_permutations = [list(c) for c in product(buttons, repeat=times)]
+    return {apply_sequence(sq, seed) for sq in button_permutations}
+
+
+def find_possible_values(buttons) -> set[int]:
+    seen = {0}
+    frontier = {0}
+
+    while frontier:
+        new_values = set()
+        for v in frontier:
+            vs = find_permutations(buttons, 1, v)
+            new_values |= vs - seen
+            seen |= new_values
+        frontier = new_values
+
+    return seen
+
+
+if __name__ == "__main__":
+    part_1_values = find_permutations(input, 3, 0)
+    print(f"Part 1 answer: {sum(part_1_values)}")
+
+    part_2_values = find_possible_values(input)
+    print(f"Part 2 answer: {sum(part_2_values)}")
