@@ -50,12 +50,15 @@ CASES_2 = [
 
 @pytest.mark.parametrize(("buttons", "expected"), CASES)
 def test_apply_sequence(buttons, expected):
-    assert fancy_microwave.apply_sequence(buttons, 0) == expected
+    assert fancy_microwave.apply_button_sequence(buttons, 0) == expected
 
 
 @pytest.mark.parametrize(("buttons", "expected"), CASES_2)
 def test_permutations(buttons, expected):
-    assert fancy_microwave.find_permutations(buttons, 3, 0) == expected
+    assert (
+        fancy_microwave.find_achievable_values_by_button_count(buttons, 3, 0)
+        == expected
+    )
 
 
 def test_find_possible_values():
@@ -92,3 +95,13 @@ def test_find_possible_values():
         9991,
         9999,
     }
+
+
+def test_part_1():
+    part_1_values = fancy_microwave.find_achievable_values_by_button_count(fancy_microwave.BUTTONS, 3, 0)
+    assert 26341 == sum(part_1_values)
+
+
+def test_part_2():
+    part_2_values = fancy_microwave.find_possible_values(fancy_microwave.BUTTONS)
+    assert 40190719 == sum(part_2_values)
