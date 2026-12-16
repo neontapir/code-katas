@@ -5,7 +5,7 @@
   "dependencies": {
     "express": "^4.22.1",
     "should": "4.0.4",
-    "supertest": "^6.3.3"
+    "supertest": "^7.3.2"
   },
   "engine": "node >=0.10"
 }
