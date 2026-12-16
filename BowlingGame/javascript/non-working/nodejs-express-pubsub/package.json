@@ -10,7 +10,7 @@
     "async": "^3.2.6",
     "eventemitter3": "^0.1.6",
     "express": "^4.22.3",
-    "should": "^5.1.0",
+    "should": "^13.2.3",
     "supertest": "^6.2.3"
   },
   "scripts": {
